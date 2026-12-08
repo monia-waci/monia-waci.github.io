@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var O = window.Outils;
-  var VERSION = '1.7';
+  var VERSION = '1.8';
   var $ = function (id) { return document.getElementById(id); };
 
   var etat = {
@@ -233,7 +233,8 @@
     etat.locuteurAccord = l; etat.tempAccord = null; etat.confirmeAccord = false;
     $('caseAccord').checked = false;
     $('infoLocuteur').textContent = l.surnom + ' (' + l.code + ')';
-    $('phraseAccord').textContent = '« Je m\'appelle ' + l.surnom + ', j\'accepte que mes enregistrements soient utilisés pour le projet MONIA. »';
+    // Le vrai nom est dit seulement dans l'audio d'accord (donnée privée, jamais publiée).
+    $('phraseAccord').textContent = '« Je m\'appelle [votre prénom et votre nom], j\'accepte que mes enregistrements soient utilisés pour le projet MONIA. »';
     $('btnEcouterAccord').hidden = !('speechSynthesis' in window);
     montrer('ecranAccord'); msg(''); rafraichirAccord();
   }

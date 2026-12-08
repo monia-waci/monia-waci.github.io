@@ -74,7 +74,7 @@ Plus besoin de message WhatsApp séparé. Avant d'enregistrer des phrases, chaqu
 
 1. lit (ou écoute, bouton « Écouter ce texte ») le texte d'accord en gros caractères (référence : `docs/accord_locuteur.md`, version `accord_v1`) ;
 2. coche « J'ai compris et j'accepte » ;
-3. enregistre à voix haute, en Waci ou en français : « Je m'appelle [surnom], j'accepte que mes enregistrements soient utilisés pour le projet MONIA » (réécouter et recommencer possibles), puis touche « Valider mon accord ».
+3. enregistre à voix haute, en Waci ou en français : « Je m'appelle [vrai prénom et nom], j'accepte que mes enregistrements soient utilisés pour le projet MONIA » (réécouter et recommencer possibles), puis touche « Valider mon accord ».
 
 Sans la case ET l'enregistrement, il est impossible d'enregistrer des phrases. Les 4 personnes déjà enregistrées voient cet écran
 au prochain lancement ; leurs fiches, prises et audios ne sont ni recréés ni modifiés (on ajoute seulement à la fiche :
