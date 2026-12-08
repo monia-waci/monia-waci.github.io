@@ -7,7 +7,9 @@ Ce que vous allez obtenir dans votre Drive (créé automatiquement au premier en
 - un dossier `MONIA_enregistrements`, avec un sous-dossier par personne (exemple `LK7P2_559a`) ;
 - une feuille `MONIA_suivi` avec deux onglets : `locuteurs` (qui est qui, avec le SURNOM) et `prises` (liste de tous les enregistrements).
 
-**Version 1.5 - donnée privée : l'accord vocal.** Chaque personne enregistre dans l'application un court accord où elle dit son SURNOM. Ce fichier arrive dans son sous-dossier (nom `ACCORD_v1_...wav`, ligne `ACCORD` / piste `accord` dans l'onglet `prises`). **Ne publiez pas le dossier d'accords** ni ces fichiers, et ne partagez pas le Drive. Aucun changement de `Code.gs` : pas besoin de redéployer le script.
+**Donnée privée : l'accord vocal.** Chaque personne enregistre dans l'application un court accord où elle dit son VRAI prénom et son vrai nom (depuis la version 1.8 ; avant, son surnom). Ce fichier arrive dans son sous-dossier (nom `ACCORD_v1_...wav`, ligne `ACCORD` / piste `accord` dans l'onglet `prises`). **Ne publiez pas le dossier d'accords** ni ces fichiers, et ne partagez pas le Drive.
+
+**Sécurité (audit du 2026-12-08).** L'adresse `/exec` et la clé de projet sont visibles par tout le monde dans l'application. Le script refuse donc tout fichier qui n'est pas un WAV de l'application, et il limite ce qu'il accepte chaque jour (3 000 enregistrements, 1 Go, 100 nouvelles personnes, réglables en haut de `Code.gs`). Au-delà, les téléphones gardent tout et réessaient plus tard : rien n'est perdu.
 
 Le surnom reste dans cette feuille privée. Il n'est jamais écrit dans les noms de fichiers ni dans les exports destinés à la publication. Ne partagez pas la feuille `MONIA_suivi`.
 

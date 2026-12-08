@@ -204,7 +204,8 @@
   }
 
   // Accord vocal (version 1.5) : prise spéciale, id 'ACCORD', piste 'accord'. C'est une donnée PRIVÉE
-  // (la personne y dit son surnom) : elle ne doit JAMAIS aller avec les enregistrements publiés.
+  // (depuis 1.8, la personne y dit son VRAI prénom et son vrai nom) : elle ne doit JAMAIS aller avec les
+  // enregistrements publiés ou partagés.
   var ID_ACCORD = 'ACCORD', PISTE_ACCORD = 'accord', VERSION_ACCORD = 'accord_v2';
   function estAccord(prise) { return !!prise && (prise.piste === PISTE_ACCORD || prise.id_phrase === ID_ACCORD); }
 
@@ -267,8 +268,9 @@
     fichiers.push({ nom: 'enregistrements/_accords/accords.csv', donnees: encoderUtf8(lignes.join('\n') + '\n') });
     fichiers.push({ nom: 'enregistrements/_accords/NE_PAS_PUBLIER.txt', donnees: encoderUtf8(
       "DONNEES PRIVEES - NE PAS PUBLIER.\n" +
-      "Ces enregistrements d'accord contiennent le surnom des personnes (dit a voix haute).\n" +
-      "Gardez ce dossier chez le responsable du projet ; ne le mettez pas dans la publication des donnees.\n") });
+      "Ces enregistrements d'accord contiennent le VRAI NOM des personnes (dit a voix haute).\n" +
+      "Gardez ce dossier chez le responsable du projet ; ne le partagez jamais.\n" +
+      "Ne le mettez ni dans la publication ni dans un partage des donnees.\n") });
     return fichiers;
   }
 
