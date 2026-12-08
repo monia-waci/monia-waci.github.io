@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#1b5e8c">
+<title>MONIA - Collecte</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <strong>MONIA</strong>
+  <span id="infoLocuteur"></span>
+  <button id="btnMenu" class="petit" type="button">Réglages / Export</button>
+</header>
+
+<main>
+  <!-- Écran 1 : locuteur -->
+  <section id="ecranLocuteur">
+    <h1>Qui enregistre ?</h1>
+    <div id="listeLocuteurs"></div>
+
+    <form id="formLocuteur" autocomplete="off">
+      <h2>Nouveau locuteur</h2>
+      <label>Code locuteur (pas de vrai nom)
+        <input id="champCode" required pattern="[A-Za-z0-9_\-]{2,20}" maxlength="20">
+      </label>
+      <label>Votre surnom (pour que le responsable sache qui vous êtes)
+        <input id="champSurnom" required maxlength="40">
+      </label>
+      <p class="note">Le surnom reste privé : il n'est jamais publié avec les enregistrements.</p>
+      <label>Sexe
+        <select id="champSexe" required>
+          <option value="">Choisir…</option><option value="F">Femme</option><option value="M">Homme</option>
+        </select>
+      </label>
+      <label>Tranche d'âge
+        <select id="champAge" required>
+          <option value="">Choisir…</option>
+          <option>18-25</option><option>26-35</option><option>36-45</option><option>46-60</option><option>plus de 60</option>
+        </select>
+      </label>
+      <label>Région (village, ville ou département)
+        <input id="champRegion" required maxlength="60">
+      </label>
+      <div class="consentement">
+        <strong>Consentement</strong>
+        <p>Je suis majeur(e). J'accepte que ma voix soit enregistrée pour aider à construire un traducteur
+        Waci - français. Mon nom n'est pas écrit : seul un code, mon sexe, ma tranche d'âge et ma région
+        sont gardés. J'accepte que ces enregistrements soient publiés en accès libre, pour que chacun puisse
+        les télécharger et s'en servir pour la recherche. Je peux m'arrêter quand je veux.</p>
+        <label class="case"><input type="checkbox" id="champConsent" required> J'ai lu et j'accepte.</label>
+      </div>
+      <button class="gros vert" type="submit">Commencer</button>
+    </form>
+    <p class="note">Pensez à exporter régulièrement : sur iPhone, Safari peut effacer les données d'un site peu utilisé.</p>
+  </section>
+
+  <!-- Écran 1b : surnom à ajouter pour une fiche ancienne -->
+  <section id="ecranSurnom" hidden>
+    <h1>Votre surnom</h1>
+    <form id="formSurnom" autocomplete="off">
+      <label>Votre surnom (pour que le responsable sache qui vous êtes)
+        <input id="champSurnom2" required maxlength="40">
+      </label>
+      <p class="note">Le surnom reste privé : il n'est jamais publié avec les enregistrements.</p>
+      <button class="gros vert" type="submit">Continuer</button>
+    </form>
+  </section>
+
+  <!-- Écran 2 : enregistrement -->
+  <section id="ecranEnreg" hidden>
+    <div id="choixPiste" hidden>
+      <button type="button" id="pisteWaci" class="onglet actif">Dire en Waci</button>
+      <button type="button" id="pisteFr" class="onglet">Lire en français</button>
+    </div>
+    <p id="indicNuage" class="nuage" hidden></p>
+    <p id="numPhrase" class="progression"></p>
+    <progress id="barre" value="0" max="1"></progress>
+    <p id="etatPhrase" class="etat"></p>
+    <div id="zoneVariantes">
+      <div id="barreVariantes"></div>
+      <p id="titreVariante" class="titreVariante"></p>
+    </div>
+    <p id="consigne" class="consigne"></p>
+    <p id="texteFr" class="phrase"></p>
+    <button id="btnEcouter" type="button" class="petit" hidden>🔊 Écouter la phrase</button>
+    <p id="duree" class="duree"></p>
+    <div id="avertissements" class="avert" hidden></div>
+    <p id="message" class="message" aria-live="polite"></p>
+
+    <div class="grille">
+      <button id="btnEnreg" class="gros rouge" type="button">● Enregistrer</button>
+      <button id="btnArret" class="gros" type="button" disabled>■ Arrêter</button>
+      <button id="btnEcoute" class="gros" type="button" disabled>▶ Réécouter</button>
+      <button id="btnValider" class="gros vert" type="button" disabled>✓ Valider</button>
+      <button id="btnRecom" class="gros orange" type="button" disabled>↺ Recommencer</button>
+      <button id="btnPasser" class="gros" type="button">» Passer</button>
+    </div>
+    <div id="zoneAutre">
+      <button id="btnAutreFacon" class="gros" type="button" hidden>+ Autre façon de dire</button>
+      <p id="noteAutre" class="note" hidden>Si on peut dire cette phrase autrement en Waci, ajoutez une autre façon.</p>
+    </div>
+    <div class="nav">
+      <button id="btnPrec" type="button" class="petit">‹ Précédente</button>
+      <button id="btnListe" type="button" class="petit">Liste</button>
+      <button id="btnSuiv" type="button" class="petit">Suivante ›</button>
+    </div>
+  </section>
+
+  <!-- Écran 3 : liste des phrases -->
+  <section id="ecranListe" hidden>
+    <h1>Choisir une phrase</h1>
+    <p class="note">Vert = enregistrée. Touchez un numéro pour y aller.</p>
+    <div id="grilleNumeros"></div>
+    <button id="btnListeRetour" class="gros" type="button">Retour</button>
+  </section>
+
+  <!-- Écran 4 : réglages et export -->
+  <section id="ecranReglages" hidden>
+    <h1>Réglages et export</h1>
+    <label class="case"><input type="checkbox" id="optFrancais">
+      Enregistrer aussi la phrase française lue à voix haute (option de recherche, fichiers <code>_fr.wav</code>)</label>
+    <h2>Exporter</h2>
+    <p>Solution de secours : crée un fichier ZIP avec tous les enregistrements de cet appareil. Le surnom n'y figure pas.</p>
+    <p id="infoExport" class="note"></p>
+    <button id="btnPreparer" class="gros vert" type="button">Préparer l'export</button>
+    <div id="zoneExport" hidden>
+      <p id="resumeExport"></p>
+      <button id="btnPartager" class="gros" type="button" hidden>Partager / Enregistrer le ZIP</button>
+      <a id="lienTelecharger" class="gros lien" download>Télécharger le ZIP</a>
+    </div>
+    <button id="btnChanger" class="gros" type="button">Changer de locuteur</button>
+    <button id="btnReglagesRetour" class="gros" type="button">Retour</button>
+    <p class="note" id="infoVersion"></p>
+  </section>
+</main>
+<audio id="lecteur" hidden></audio>
+<script src="config.js"></script>
+<script src="outils.js"></script>
+<script src="envoi.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

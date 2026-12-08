@@ -1,0 +1,305 @@
+id,theme,francais
+00001,salutations,Bonjour tout le monde.
+00002,salutations,Bonsoir mon ami.
+00003,salutations,Comment vas-tu ce matin ?
+00004,salutations,Je vais bien merci.
+00005,salutations,Et toi comment ça va ?
+00006,salutations,Comment va ta famille ?
+00007,salutations,Ils vont tous bien.
+00008,salutations,Bienvenue chez nous.
+00009,salutations,Assieds-toi s'il te plaît.
+00010,salutations,Merci beaucoup pour ton aide.
+00011,salutations,Je suis content de te voir.
+00012,salutations,À demain si Dieu le veut.
+00013,salutations,Bonne nuit et dors bien.
+00014,salutations,Au revoir et bonne route.
+00015,salutations,Je m'appelle Paul.
+00016,salutations,Comment tu t'appelles ?
+00017,salutations,Excuse-moi je suis en retard.
+00018,salutations,Ce n'est pas grave.
+00019,salutations,Bonne fête à vous tous.
+00020,famille,Voici mon père.
+00021,famille,Ma mère est à la maison.
+00022,famille,J'ai deux frères et une sœur.
+00023,famille,Mon grand frère travaille au champ.
+00024,famille,Ma petite sœur est malade.
+00025,famille,Ma grand-mère est très vieille.
+00026,famille,Mon grand-père raconte des histoires.
+00027,famille,Combien d'enfants as-tu ?
+00028,famille,J'ai trois enfants.
+00029,famille,Mon oncle vient demain.
+00030,famille,Ma tante prépare le repas.
+00031,famille,Le bébé dort dans la chambre.
+00032,famille,Mon mari est parti au marché.
+00033,famille,Ma femme est très gentille.
+00034,famille,Où est ton père ?
+00035,famille,Les enfants jouent dehors.
+00036,famille,Nous sommes une grande famille.
+00037,famille,Mon fils va à l'école.
+00038,famille,Ma fille aide sa mère.
+00039,sante,J'ai mal à la tête.
+00040,sante,Mon ventre me fait mal.
+00041,sante,Je suis très fatigué.
+00042,sante,Tu as de la fièvre.
+00043,sante,Il faut aller à l'hôpital.
+00044,sante,Où est le docteur ?
+00045,sante,Le médicament n'est pas cher.
+00046,sante,Prends ce médicament deux fois par jour.
+00047,sante,Bois beaucoup d'eau.
+00048,sante,L'enfant tousse depuis hier.
+00049,sante,Je n'ai plus mal.
+00050,sante,Elle est guérie maintenant.
+00051,sante,J'ai mal aux dents.
+00052,sante,Mon pied est enflé.
+00053,sante,Lave tes mains avant de manger.
+00054,sante,Tu dois te reposer.
+00055,sante,Il ne peut pas marcher.
+00056,sante,Le docteur viendra demain matin.
+00057,sante,Je n'ai pas bien dormi.
+00058,marche,Je vais au marché.
+00059,marche,Combien coûte ce pagne ?
+00060,marche,C'est trop cher.
+00061,marche,Baisse un peu le prix.
+00062,marche,Je prends trois tomates.
+00063,marche,Donne-moi un kilo de riz.
+00064,marche,Je n'ai pas de monnaie.
+00065,marche,Voici ton argent.
+00066,marche,Le marché est grand aujourd'hui.
+00067,marche,Elle vend des légumes.
+00068,marche,Mon ami vend du poisson.
+00069,marche,Les ignames sont belles.
+00070,marche,J'ai acheté des chaussures.
+00071,marche,Je n'ai plus d'argent.
+00072,marche,Tu peux me prêter mille francs ?
+00073,marche,Le prix a augmenté.
+00074,marche,Demain nous irons vendre le maïs.
+00075,marche,Pose le sac ici.
+00076,marche,Ce tissu est très joli.
+00077,nourriture,J'ai faim.
+00078,nourriture,As-tu soif ?
+00079,nourriture,Le repas est prêt.
+00080,nourriture,Viens manger avec nous.
+00081,nourriture,Je mange du riz avec du poisson.
+00082,nourriture,La pâte de maïs est bonne.
+00083,nourriture,Il n'y a plus de sel.
+00084,nourriture,Ma mère fait cuire les haricots.
+00085,nourriture,Je veux un verre d'eau.
+00086,nourriture,Le piment est trop fort.
+00087,nourriture,Nous mangeons le soir à la maison.
+00088,nourriture,Donne un peu de pain à l'enfant.
+00089,nourriture,L'igname pilée est délicieuse.
+00090,nourriture,Je n'aime pas la viande.
+00091,nourriture,Elle a préparé une bonne sauce.
+00092,nourriture,Les mangues sont mûres.
+00093,nourriture,Je ne mange pas ce soir.
+00094,nourriture,Allume le feu pour la cuisine.
+00095,nourriture,As-tu fini de manger ?
+00096,agriculture,Je vais au champ.
+00097,agriculture,Le paysan sème le maïs.
+00098,agriculture,Nous plantons des ignames.
+00099,agriculture,Il faut arroser les légumes.
+00100,agriculture,La récolte sera bonne cette année.
+00101,agriculture,Mon père coupe l'herbe avec une machette.
+00102,agriculture,Les poules cherchent à manger.
+00103,agriculture,J'ai quatre chèvres et deux moutons.
+00104,agriculture,La vache donne du lait.
+00105,agriculture,Le coq chante tôt le matin.
+00106,agriculture,Les enfants gardent les bœufs.
+00107,agriculture,Le manioc est prêt.
+00108,agriculture,Nous allons récolter le coton.
+00109,agriculture,Le champ est loin du village.
+00110,agriculture,Il n'a pas encore semé.
+00111,agriculture,Le puits est presque sec.
+00112,agriculture,Les oiseaux mangent le mil.
+00113,agriculture,Cultivons la terre ensemble.
+00114,agriculture,Le chien garde la maison.
+00115,meteo,Il fait chaud aujourd'hui.
+00116,meteo,Il pleut beaucoup.
+00117,meteo,Le soleil est fort.
+00118,meteo,Il va pleuvoir ce soir.
+00119,meteo,Le vent souffle fort.
+00120,meteo,Le ciel est noir.
+00121,meteo,La saison des pluies arrive.
+00122,meteo,Il n'a pas plu depuis longtemps.
+00123,meteo,Il fait froid ce matin.
+00124,meteo,La rivière est pleine.
+00125,meteo,Prends un parapluie.
+00126,meteo,La route est pleine de boue.
+00127,meteo,La pluie est tombée toute la nuit.
+00128,meteo,Il y a beaucoup de poussière.
+00129,meteo,La lune est belle ce soir.
+00130,meteo,Demain il fera beau.
+00131,meteo,Le tonnerre fait peur aux enfants.
+00132,meteo,Il y a du brouillard.
+00133,meteo,Le soleil se couche.
+00134,travail,Je travaille tous les jours.
+00135,travail,Mon père est tailleur.
+00136,travail,Il est chauffeur de taxi.
+00137,travail,Elle est couturière.
+00138,travail,Le forgeron fait une houe.
+00139,travail,Je cherche du travail.
+00140,travail,Nous commençons à sept heures.
+00141,travail,Le travail est dur.
+00142,travail,Tu as bien travaillé.
+00143,travail,Je suis fatigué du travail.
+00144,travail,Le patron n'est pas là.
+00145,travail,Mon frère construit une maison.
+00146,travail,Elle vend du savon au marché.
+00147,travail,Il pêche dans la rivière.
+00148,travail,Combien gagnes-tu par jour ?
+00149,travail,Je finis tôt aujourd'hui.
+00150,travail,Il faut payer les ouvriers.
+00151,travail,Demain je ne travaille pas.
+00152,travail,Le maçon est arrivé.
+00153,transport,Je prends la moto.
+00154,transport,Où est la gare ?
+00155,transport,Le bus part à huit heures.
+00156,transport,Combien coûte le voyage ?
+00157,transport,Arrête-toi ici s'il te plaît.
+00158,transport,La route est mauvaise.
+00159,transport,Nous allons à pied.
+00160,transport,Le taxi est en retard.
+00161,transport,Mon vélo est cassé.
+00162,transport,Roule doucement.
+00163,transport,Je voyage demain matin.
+00164,transport,Il y a un pont sur la rivière.
+00165,transport,La voiture n'a plus d'essence.
+00166,transport,Le chauffeur conduit trop vite.
+00167,transport,Je suis arrivé hier soir.
+00168,transport,Le voyage dure deux heures.
+00169,transport,Attends-moi au carrefour.
+00170,transport,Tourne à gauche puis à droite.
+00171,transport,C'est tout droit.
+00172,ecole,Les enfants vont à l'école.
+00173,ecole,Le maître est dans la classe.
+00174,ecole,J'aime apprendre à lire.
+00175,ecole,Écris ton nom sur le cahier.
+00176,ecole,Je n'ai pas de stylo.
+00177,ecole,Ouvrez vos livres.
+00178,ecole,Écoutez bien le maître.
+00179,ecole,L'école commence à huit heures.
+00180,ecole,Il a réussi son examen.
+00181,ecole,Elle apprend le français.
+00182,ecole,Nous avons une leçon aujourd'hui.
+00183,ecole,Répète après moi.
+00184,ecole,Je ne comprends pas la leçon.
+00185,ecole,Fais tes devoirs ce soir.
+00186,ecole,Les élèves jouent dans la cour.
+00187,ecole,Mon fils sait compter.
+00188,ecole,Le tableau est noir.
+00189,ecole,Ne parlez pas en classe.
+00190,ecole,La récréation est finie.
+00191,maison,Ma maison est petite.
+00192,maison,Ferme la porte.
+00193,maison,Ouvre la fenêtre.
+00194,maison,Le toit fuit quand il pleut.
+00195,maison,Balaie la cour.
+00196,maison,Où est la clé ?
+00197,maison,Le lit est dans la chambre.
+00198,maison,Prends la chaise.
+00199,maison,Je vais chercher de l'eau au puits.
+00200,maison,La lampe ne marche pas.
+00201,maison,Nous dormons sous la véranda.
+00202,maison,Mets le feu dehors.
+00203,maison,Les voisins sont gentils.
+00204,maison,Le village est calme.
+00205,maison,Je rentre à la maison.
+00206,maison,Pose la marmite sur le feu.
+00207,maison,Lave les assiettes.
+00208,maison,Il y a un serpent dans la cour.
+00209,maison,Mon téléphone est sur la table.
+00210,nombres,Un deux trois quatre cinq.
+00211,nombres,J'ai dix doigts.
+00212,nombres,Il y a vingt élèves.
+00213,nombres,Donne-moi cinq bananes.
+00214,nombres,Nous sommes sept à la maison.
+00215,nombres,Cela coûte cent francs.
+00216,nombres,Le sac pèse vingt kilos.
+00217,nombres,Il a quinze ans.
+00218,nombres,Elle a eu deux jumeaux.
+00219,nombres,J'ai besoin de six œufs.
+00220,nombres,Le village est à trois kilomètres.
+00221,nombres,Il reste huit mangues.
+00222,nombres,Compte jusqu'à dix.
+00223,nombres,Trente personnes sont venues.
+00224,nombres,Il y a mille francs dans ma poche.
+00225,nombres,Le premier est parti et le deuxième reste.
+00226,nombres,Neuf moins trois font six.
+00227,nombres,Quatre plus quatre font huit.
+00228,nombres,Cinquante enfants jouent dehors.
+00229,temps,Quelle heure est-il ?
+00230,temps,Il est midi.
+00231,temps,Il est trois heures de l'après-midi.
+00232,temps,Aujourd'hui c'est lundi.
+00233,temps,Demain c'est mardi.
+00234,temps,Hier j'étais au champ.
+00235,temps,Je viendrai dimanche.
+00236,temps,Il y a sept jours dans une semaine.
+00237,temps,Le matin je me lève tôt.
+00238,temps,Le soir nous parlons ensemble.
+00239,temps,Il y a douze mois dans une année.
+00240,temps,Nous sommes en décembre.
+00241,temps,Je reviens dans une heure.
+00242,temps,Attends un petit moment.
+00243,temps,Il est déjà tard.
+00244,temps,Il est encore tôt.
+00245,temps,Elle est née en avril.
+00246,temps,La semaine prochaine je pars.
+00247,temps,Nous avons marché toute la journée.
+00248,questions,Qu'est-ce que c'est ?
+00249,questions,Où vas-tu ?
+00250,questions,D'où viens-tu ?
+00251,questions,Pourquoi pleures-tu ?
+00252,questions,Qui est cet homme ?
+00253,questions,Quand arrives-tu ?
+00254,questions,Combien ça coûte ?
+00255,questions,Est-ce que tu comprends ?
+00256,questions,Que fais-tu maintenant ?
+00257,questions,Où habites-tu ?
+00258,questions,Quel âge as-tu ?
+00259,questions,Tu parles le Waci ?
+00260,questions,Peux-tu répéter s'il te plaît ?
+00261,questions,Je ne sais pas.
+00262,questions,Oui c'est vrai.
+00263,questions,Non ce n'est pas vrai.
+00264,questions,Il n'y a personne ici.
+00265,questions,Où est le chemin du village ?
+00266,questions,Pourquoi es-tu en colère ?
+00267,aide,Aide-moi s'il te plaît.
+00268,aide,Au secours.
+00269,aide,J'ai besoin d'aide.
+00270,aide,Peux-tu porter ce sac ?
+00271,aide,Appelle le docteur vite.
+00272,aide,Je suis perdu.
+00273,aide,Prête-moi ton téléphone.
+00274,aide,Montre-moi le chemin.
+00275,aide,Je ne peux pas le faire seul.
+00276,aide,Viens ici vite.
+00277,aide,Ne touche pas ça.
+00278,aide,Attention il y a un trou.
+00279,aide,Donne-moi de l'eau s'il te plaît.
+00280,aide,Merci tu m'as bien aidé.
+00281,aide,Nous allons t'aider.
+00282,aide,Quelqu'un est tombé.
+00283,aide,Garde bien mes affaires.
+00284,aide,Ne pars pas sans moi.
+00285,aide,Attends-moi je viens.
+00286,emotions,Je suis content.
+00287,emotions,Je suis triste aujourd'hui.
+00288,emotions,Elle est très en colère.
+00289,emotions,J'ai peur de la nuit.
+00290,emotions,Nous sommes heureux de te voir.
+00291,emotions,Il pleure parce qu'il a mal.
+00292,emotions,Ne sois pas triste.
+00293,emotions,N'aie pas peur.
+00294,emotions,Je t'aime beaucoup.
+00295,emotions,Cette nouvelle me rend heureux.
+00296,emotions,Il rit avec ses amis.
+00297,emotions,J'ai honte.
+00298,emotions,Je suis fier de mon fils.
+00299,emotions,Elle est fatiguée et un peu triste.
+00300,emotions,Tout va bien ne t'inquiète pas.
+00301,emotions,Je suis très surpris.
+00302,emotions,Il est jaloux de son frère.
+00303,emotions,Nous avons beaucoup ri hier.
+00304,emotions,Que Dieu te garde.
