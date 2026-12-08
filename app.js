@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var O = window.Outils;
-  var VERSION = '1.6';
+  var VERSION = '1.7';
   var $ = function (id) { return document.getElementById(id); };
 
   var etat = {
@@ -157,10 +157,22 @@
     return dem(db.transaction('locuteurs').objectStore('locuteurs').getAll()).then(function (liste) {
       var zone = $('listeLocuteurs'); zone.textContent = '';
       liste.forEach(function (l) {
+        if (l.masque) return; // fiche retirée de la liste (rien n'est effacé)
+        var ligne = document.createElement('div'); ligne.className = 'ligneLocuteur';
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'locuteurBtn'; b.textContent = 'Continuer : ' + (l.surnom ? l.surnom + ' (' + l.code + ')' : l.code);
         b.onclick = function () { choisirLocuteur(l); };
-        zone.appendChild(b);
+        // Retirer une fiche (ex. fiche d'essai) : elle disparaît de la liste de cet appareil.
+        // Rien n'est supprimé : ses enregistrements restent gardés et continuent d'être envoyés.
+        var r = document.createElement('button');
+        r.type = 'button'; r.className = 'retirerBtn'; r.textContent = 'Retirer';
+        r.onclick = function () {
+          if (!window.confirm('Retirer la fiche « ' + (l.surnom || l.code) + ' » de cet appareil ?\n' +
+                              'Ses enregistrements ne sont pas effacés.')) return;
+          majChamps('locuteurs', l.code, { masque: true }).then(afficherLocuteurs);
+        };
+        ligne.appendChild(b); ligne.appendChild(r);
+        zone.appendChild(ligne);
       });
       // Code unique entre téléphones : L + 4 caractères au hasard (modifiable).
       var codes = {}; liste.forEach(function (l) { codes[l.code] = 1; });
