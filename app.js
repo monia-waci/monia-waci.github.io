@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var O = window.Outils;
-  var VERSION = '1.5';
+  var VERSION = '1.6';
   var $ = function (id) { return document.getElementById(id); };
 
   var etat = {

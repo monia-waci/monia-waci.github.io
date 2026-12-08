@@ -62,23 +62,27 @@
     </form>
   </section>
 
-  <!-- Écran 1c : accord (lecture + case + enregistrement vocal), version du texte accord_v1 -->
+  <!-- Écran 1c : accord (lecture + case + enregistrement vocal), version du texte accord_v2 (voir docs/accord_locuteur.md) -->
   <section id="ecranAccord" hidden>
     <h1>Votre accord</h1>
     <div class="accordTexte">
       <p><strong>Avant de commencer, lisez ceci (ou touchez « Écouter ce texte »).</strong></p>
       <p>J'accepte d'enregistrer ma voix en Waci pour le projet MONIA. J'ai compris que :</p>
       <ul>
-        <li>ces enregistrements servent à construire un traducteur gratuit entre le Waci et le français ;</li>
-        <li>ils seront publiés librement sur Internet, pour que tout le monde puisse s'en servir gratuitement
-          (sans usage commercial), sans mon nom ;</li>
+        <li>ces enregistrements servent à construire un traducteur gratuit entre le Waci et le français,
+          et à faire avancer la recherche sur la langue Waci ;</li>
+        <li>ils sont gardés en privé par le responsable du projet : ils ne sont pas mis en libre accès sur Internet ;</li>
+        <li>ils pourront être partagés avec des chercheurs ou des partenaires, sans mon nom, seulement pour la
+          recherche ou pour des outils gratuits, jamais pour les vendre ;</li>
+        <li>ma voix ne sera pas utilisée pour fabriquer une voix artificielle qui me ressemble, sauf si je donne
+          un autre accord pour cela ;</li>
         <li>je peux arrêter quand je veux ;</li>
-        <li>je peux demander que mes enregistrements ne soient plus utilisés à l'avenir.</li>
+        <li>je peux demander que mes enregistrements ne soient plus utilisés.</li>
       </ul>
-      <p>Votre vrai nom n'apparaîtra jamais. Seuls un code, votre sexe, votre tranche d'âge et votre région seront
-        indiqués. Votre surnom reste privé chez le responsable du projet : il n'est pas publié.</p>
-      <p class="note">Ce que vous avez déjà publié en accès libre peut avoir été copié par d'autres :
-        une demande de retrait vaut pour l'avenir.</p>
+      <p>Votre vrai nom n'apparaîtra jamais. Seuls un code, votre sexe, votre tranche d'âge et votre région
+        accompagnent vos enregistrements. Votre surnom reste privé chez le responsable du projet.</p>
+      <p class="note">Le traducteur construit avec ces enregistrements pourra, lui, être partagé gratuitement.
+        Si des enregistrements ont déjà été partagés avec un chercheur, une demande de retrait vaut pour l'avenir.</p>
     </div>
     <button id="btnEcouterAccord" type="button" class="gros">🔊 Écouter ce texte</button>
     <label class="case grand"><input type="checkbox" id="caseAccord"> J'ai compris et j'accepte</label>

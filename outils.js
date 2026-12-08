@@ -205,7 +205,7 @@
 
   // Accord vocal (version 1.5) : prise spéciale, id 'ACCORD', piste 'accord'. C'est une donnée PRIVÉE
   // (la personne y dit son surnom) : elle ne doit JAMAIS aller avec les enregistrements publiés.
-  var ID_ACCORD = 'ACCORD', PISTE_ACCORD = 'accord', VERSION_ACCORD = 'accord_v1';
+  var ID_ACCORD = 'ACCORD', PISTE_ACCORD = 'accord', VERSION_ACCORD = 'accord_v2';
   function estAccord(prise) { return !!prise && (prise.piste === PISTE_ACCORD || prise.id_phrase === ID_ACCORD); }
 
   // items : [{ prise: {...}, donnees: Uint8Array }] (prises dont l'audio existe).
