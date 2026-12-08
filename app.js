@@ -2,14 +2,18 @@
 (function () {
   'use strict';
   var O = window.Outils;
-  var VERSION = '1.4';
+  var VERSION = '1.5';
   var $ = function (id) { return document.getElementById(id); };
 
   var etat = {
     phrases: [], locuteur: null, index: 0, piste: 'waci', variante: 1,
     prises: [],            // métadonnées des prises du locuteur courant
     temp: null,            // prise en cours, pas encore validée
-    enregistre: false, confirme: false, optFrancais: false
+    enregistre: false, confirme: false, optFrancais: false,
+    accord: false,         // vrai tant que l'écran d'accord est affiché
+    locuteurAccord: null,  // fiche en attente d'accord (etat.locuteur reste vide : impossible d'enregistrer des phrases)
+    tempAccord: null,      // enregistrement d'accord en cours, pas encore validé
+    confirmeAccord: false
   };
   var envoi = null;       // file d'envoi vers Google Drive (voir envoi.js)
   var db, flux, recorder, morceaux, minuteur, debutEnreg, ctxAudio, zipPret = null;
@@ -136,10 +140,12 @@
 
   /* ---------- Affichage ---------- */
   function montrer(nom) {
-    ['ecranLocuteur', 'ecranSurnom', 'ecranEnreg', 'ecranListe', 'ecranReglages'].forEach(function (e) { $(e).hidden = (e !== nom); });
+    ['ecranLocuteur', 'ecranSurnom', 'ecranAccord', 'ecranEnreg', 'ecranListe', 'ecranReglages'].forEach(function (e) { $(e).hidden = (e !== nom); });
+    etat.accord = (nom === 'ecranAccord');
     window.scrollTo(0, 0);
   }
-  function msg(t) { $('message').textContent = t || ''; }
+  function msg(t) { $(etat.accord ? 'messageAccord' : 'message').textContent = t || ''; }
+  function majEcran() { if (etat.accord) rafraichirAccord(); else rafraichir(); }
   function nbFaites() {
     var n = 0;
     etat.phrases.forEach(function (p) { if (priseActive(p.id, 'waci')) n++; });
@@ -169,6 +175,9 @@
       $('infoLocuteur').textContent = 'Locuteur ' + l.code;
       montrer('ecranSurnom'); return Promise.resolve();
     }
+    // Fiche sans accord enregistré dans l'outil (ancienne fiche ou nouvelle) : écran d'accord d'abord.
+    // Rien n'est recréé ni perdu : on ajoutera seulement des champs à la fiche existante.
+    if (!l.accord_version) { montrerAccord(l); return Promise.resolve(); }
     etat.locuteur = l;
     return ecrireReglage('dernier_locuteur', l.code)
       .then(chargerPrises)
@@ -197,13 +206,72 @@
     e.preventDefault();
     var code = $('champCode').value.trim();
     if (!$('champSurnom').value.trim()) { alert('Le surnom est obligatoire.'); return; }
+    // Le consentement ('oui') est écrit seulement quand l'accord vocal est validé (écran suivant).
     dem(db.transaction('locuteurs').objectStore('locuteurs').get(code)).then(function (ex) {
       if (ex) { alert('Ce code existe déjà. Choisissez-en un autre ou touchez le bouton « Continuer ».'); return; }
       var l = { code: code, surnom: $('champSurnom').value.trim(), sexe: $('champSexe').value, tranche_age: $('champAge').value,
-                region: $('champRegion').value.trim(), consentement: 'oui', date: new Date().toISOString() };
+                region: $('champRegion').value.trim(), consentement: '', date: new Date().toISOString() };
       var t = db.transaction('locuteurs', 'readwrite'); t.objectStore('locuteurs').put(l);
       return fini(t).then(function () { lancerEnvoi(); return choisirLocuteur(l); });
     });
+  }
+
+  /* ---------- Écran d'accord (version 1.5) ---------- */
+  function montrerAccord(l) {
+    etat.locuteurAccord = l; etat.tempAccord = null; etat.confirmeAccord = false;
+    $('caseAccord').checked = false;
+    $('infoLocuteur').textContent = l.surnom + ' (' + l.code + ')';
+    $('phraseAccord').textContent = '« Je m\'appelle ' + l.surnom + ', j\'accepte que mes enregistrements soient utilisés pour le projet MONIA. »';
+    $('btnEcouterAccord').hidden = !('speechSynthesis' in window);
+    montrer('ecranAccord'); msg(''); rafraichirAccord();
+  }
+  function rafraichirAccord() {
+    var ok = $('caseAccord').checked, occupe = etat.enregistre, t = etat.tempAccord;
+    $('zoneVoixAccord').classList.toggle('inactif', !ok);
+    $('btnEnregAccord').disabled = !ok || occupe;
+    $('btnArretAccord').disabled = !occupe;
+    $('btnEcouteAccord').disabled = !ok || occupe || !t;
+    $('btnRecomAccord').disabled = !ok || occupe || !t;
+    $('btnValiderAccord').disabled = !ok || occupe || !t;
+    $('btnValiderAccord').textContent = etat.confirmeAccord ? '✓ Valider quand même' : '✓ Valider mon accord';
+    if (!occupe) $('dureeAccord').textContent = t ? 'Enregistrement : ' + t.analyse.duree.toFixed(1) + ' s' : '';
+    var av = $('avertAccord'); av.textContent = '';
+    (t ? t.analyse.avertissements : []).forEach(function (x) { var d = document.createElement('div'); d.textContent = '⚠ ' + x; av.appendChild(d); });
+    av.hidden = !av.firstChild;
+  }
+  function reecouterAccord() { if (etat.tempAccord) jouer(etat.tempAccord.url); }
+  function recommencerAccord() {
+    if (etat.enregistre) return;
+    if (etat.tempAccord) URL.revokeObjectURL(etat.tempAccord.url);
+    etat.tempAccord = null; etat.confirmeAccord = false; msg('Vous pouvez enregistrer à nouveau.'); rafraichirAccord();
+  }
+  function validerAccord() {
+    var t = etat.tempAccord, l = etat.locuteurAccord;
+    if (!t || !l || !$('caseAccord').checked) return;
+    if (t.analyse.avertissements.length && !etat.confirmeAccord) {
+      etat.confirmeAccord = true; msg('Si c\'est correct, touchez « Valider quand même ».'); rafraichirAccord(); return;
+    }
+    $('btnValiderAccord').disabled = true;
+    // 1. d'éventuels accords actifs plus anciens sont marqués « rejetés » (jamais supprimés).
+    dem(db.transaction('prises').objectStore('prises').index('code').getAll(l.code)).then(function (liste) {
+      var s = Promise.resolve();
+      liste.forEach(function (p) {
+        if (O.estAccord(p) && p.statut === 'active') s = s.then(function () { return majChamps('prises', p.cle, { statut: 'rejetee', motif: 'accord remplacé' }); });
+      });
+      return s;
+    }).then(function () {
+      // 2. la prise spéciale ACCORD (piste 'accord', variante 1) : envoyée par le mécanisme habituel.
+      var meta = { code: l.code, id_phrase: O.ID_ACCORD, piste: O.PISTE_ACCORD, variante: 1, statut: 'active', motif: '',
+                   date: new Date().toISOString(), duree: t.analyse.duree, avertissements: t.analyse.avertissements };
+      return sauverPrise(meta, t.wav);
+    }).then(function () {
+      // 3. on ajoute à la fiche existante : accord, date, version du texte (rien n'est retiré).
+      var champs = { consentement: 'oui', accord_version: O.VERSION_ACCORD, accord_date: new Date().toISOString(), envoye: false };
+      return majChamps('locuteurs', l.code, champs).then(function () { Object.keys(champs).forEach(function (k) { l[k] = champs[k]; }); });
+    }).then(function () {
+      URL.revokeObjectURL(t.url); etat.tempAccord = null; etat.locuteurAccord = null; lancerEnvoi();
+      return choisirLocuteur(l);
+    }).catch(function (e) { msg('Erreur de sauvegarde : ' + (e && e.message || e)); rafraichirAccord(); });
   }
 
   /* ---------- Écran enregistrement ---------- */
@@ -309,8 +377,9 @@
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
       msg("Le micro n'est pas disponible. Ouvrez l'application en HTTPS ou sur localhost (voir LISEZMOI.md)."); return;
     }
-    if (!etat.locuteur || !etat.locuteur.surnom) { msg('Le surnom est obligatoire avant d\'enregistrer.'); return; }
-    abandonnerTemp('remplacée avant validation').then(function () { return obtenirFlux(); }).then(function (f) {
+    if (etat.accord) { if (!$('caseAccord').checked) { msg('Cochez d\'abord « J\'ai compris et j\'accepte ».'); return; } }
+    else if (!etat.locuteur || !etat.locuteur.surnom || !etat.locuteur.accord_version) { msg('Le surnom et l\'accord sont obligatoires avant d\'enregistrer.'); return; }
+    (etat.accord ? Promise.resolve() : abandonnerTemp('remplacée avant validation')).then(function () { return obtenirFlux(); }).then(function (f) {
       var types = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/webm', 'audio/ogg;codecs=opus'];
       var type = types.filter(function (t) { return MediaRecorder.isTypeSupported(t); })[0];
       recorder = type ? new MediaRecorder(f, { mimeType: type }) : new MediaRecorder(f);
@@ -322,10 +391,10 @@
       debutEnreg = Date.now();
       minuteur = setInterval(function () {
         var s = (Date.now() - debutEnreg) / 1000;
-        $('duree').textContent = '● ' + s.toFixed(0) + ' s';
+        $(etat.accord ? 'dureeAccord' : 'duree').textContent = '● ' + s.toFixed(0) + ' s';
         if (s > 60) arreter();
       }, 250);
-      rafraichir();
+      majEcran();
     }).catch(function (e) {
       msg("Impossible d'utiliser le micro : " + (e && e.name === 'NotAllowedError' ? "autorisation refusée." : (e && e.message || e)));
     });
@@ -367,10 +436,16 @@
     blob.arrayBuffer().then(decoder).then(versMono16k).then(function (ech) {
       var wav = O.encoderWav(ech, 16000);
       var url = URL.createObjectURL(new Blob([wav], { type: 'audio/wav' }));
+      if (etat.accord) { // enregistrement d'accord : gardé à part, jamais mélangé aux phrases
+        if (etat.tempAccord) URL.revokeObjectURL(etat.tempAccord.url);
+        etat.tempAccord = { wav: wav, url: url, analyse: O.analyser(ech, 16000) }; etat.confirmeAccord = false;
+        msg(etat.tempAccord.analyse.avertissements.length ? 'Vérifiez l\'avertissement ci-dessous.' : 'Réécoutez, puis validez.');
+        rafraichirAccord(); return;
+      }
       etat.temp = { id: phraseCourante().id, piste: etat.piste, variante: etat.piste === 'waci' ? etat.variante : 1, wav: wav, url: url, analyse: O.analyser(ech, 16000) };
       msg(etat.temp.analyse.avertissements.length ? 'Vérifiez l\'avertissement ci-dessous.' : 'Réécoutez, puis validez.');
       rafraichir();
-    }).catch(function (e) { msg('Erreur de conversion audio : ' + (e && e.message || e)); rafraichir(); });
+    }).catch(function (e) { msg('Erreur de conversion audio : ' + (e && e.message || e)); majEcran(); });
   }
 
   function jouer(url) { var l = $('lecteur'); l.src = url; l.play().catch(function (e) { msg('Lecture impossible : ' + e.message); }); }
@@ -405,9 +480,12 @@
     })();
     p.then(function () { etat.confirme = false; msg('Vous pouvez enregistrer à nouveau.'); rafraichir(); });
   }
-  function ecouterPhrase() {
+  function ecouterPhrase() { parler(phraseCourante().francais); }
+  // Lit un texte français à voix haute (synthèse vocale du navigateur) ; un 2e appui arrête la lecture.
+  function parler(texte, basculer) {
     if (!('speechSynthesis' in window)) return;
-    var u = new SpeechSynthesisUtterance(phraseCourante().francais);
+    if (basculer && speechSynthesis.speaking) { speechSynthesis.cancel(); return; }
+    var u = new SpeechSynthesisUtterance(texte);
     u.lang = 'fr-FR';
     var v = speechSynthesis.getVoices().filter(function (x) { return /^fr[-_]FR/i.test(x.lang); })[0] ||
             speechSynthesis.getVoices().filter(function (x) { return /^fr/i.test(x.lang); })[0];
@@ -445,16 +523,17 @@
       var fichiers = [];
       // Le surnom (donnée privée) n'est jamais écrit dans l'export.
       fichiers.push({ nom: 'enregistrements/locuteurs.csv', donnees: O.encoderUtf8(O.csvLocuteurs(locs)) });
-      var suite = Promise.resolve(), nbActives = 0, nbRejetees = 0, items = [];
+      var suite = Promise.resolve(), nbActives = 0, nbRejetees = 0, nbAccords = 0, items = [];
       prises.forEach(function (p) {
         suite = suite.then(function () { return lireAudio(p.cle); }).then(function (ab) {
           if (!ab) return;
-          if (p.statut === 'active') nbActives++; else nbRejetees++;
+          if (O.estAccord(p)) nbAccords++; else if (p.statut === 'active') nbActives++; else nbRejetees++;
           items.push({ prise: p, donnees: new Uint8Array(ab) });
         });
       });
       // Noms des fichiers et prises.csv : voir outils.js (fichiersDePrises).
-      return suite.then(function () { return { fichiers: fichiers.concat(O.fichiersDePrises(items)), a: nbActives, r: nbRejetees }; });
+      // Les accords vocaux (privés) vont dans enregistrements/_accords/, à part (voir fichiersAccords).
+      return suite.then(function () { return { fichiers: fichiers.concat(O.fichiersDePrises(items), O.fichiersAccords(items, locs)), a: nbActives, r: nbRejetees, ac: nbAccords }; });
     }).then(function (res) {
       var blob = new Blob(O.creerZip(res.fichiers), { type: 'application/zip' });
       var nom = 'monia_export_' + horodatage() + '.zip';
@@ -463,7 +542,7 @@
       var lien = $('lienTelecharger'); lien.href = zipPret.url; lien.download = nom; lien.hidden = false;
       var f = new File([blob], nom, { type: 'application/zip' });
       $('btnPartager').hidden = !(navigator.canShare && navigator.canShare({ files: [f] }));
-      $('resumeExport').textContent = 'Prêt : ' + res.a + ' enregistrements, ' + res.r + ' rejetés, ' + (blob.size / 1048576).toFixed(1) + ' Mo. Touchez un bouton ci-dessous.';
+      $('resumeExport').textContent = 'Prêt : ' + res.a + ' enregistrements, ' + res.r + ' rejetés, ' + res.ac + ' accords (dossier privé _accords, à ne pas publier), ' + (blob.size / 1048576).toFixed(1) + ' Mo. Touchez un bouton ci-dessous.';
       return ecrireReglage('dernier_export', new Date().toISOString()).then(infoExport);
     }).catch(function (e) { $('resumeExport').textContent = e.message || String(e); })
       .then(function () { $('btnPreparer').disabled = false; });
@@ -486,6 +565,11 @@
     $('formLocuteur').onsubmit = creerLocuteur;
     $('formSurnom').onsubmit = enregistrerSurnom;
     $('btnEnreg').onclick = demarrer; $('btnArret').onclick = arreter;
+    $('btnEnregAccord').onclick = demarrer; $('btnArretAccord').onclick = arreter;
+    $('btnEcouteAccord').onclick = reecouterAccord; $('btnRecomAccord').onclick = recommencerAccord; $('btnValiderAccord').onclick = validerAccord;
+    $('caseAccord').onchange = function () { if (!etat.enregistre) rafraichirAccord(); };
+    $('btnEcouterAccord').onclick = function () { parler($('ecranAccord').querySelector('.accordTexte').innerText, true); };
+    $('btnAccordRetour').onclick = function () { if (etat.enregistre) return; if ('speechSynthesis' in window) speechSynthesis.cancel(); libererMicro(); etat.locuteurAccord = null; etat.tempAccord = null; $('infoLocuteur').textContent = ''; afficherLocuteurs(); montrer('ecranLocuteur'); };
     $('btnEcoute').onclick = reecouter; $('btnValider').onclick = valider; $('btnRecom').onclick = recommencer;
     $('btnPasser').onclick = function () { allerA(etat.index + 1); };
     $('btnSuiv').onclick = function () { allerA(etat.index + 1); };

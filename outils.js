@@ -203,13 +203,20 @@
     return prise.id_phrase + suff + '.wav';
   }
 
+  // Accord vocal (version 1.5) : prise spéciale, id 'ACCORD', piste 'accord'. C'est une donnée PRIVÉE
+  // (la personne y dit son surnom) : elle ne doit JAMAIS aller avec les enregistrements publiés.
+  var ID_ACCORD = 'ACCORD', PISTE_ACCORD = 'accord', VERSION_ACCORD = 'accord_v1';
+  function estAccord(prise) { return !!prise && (prise.piste === PISTE_ACCORD || prise.id_phrase === ID_ACCORD); }
+
   // items : [{ prise: {...}, donnees: Uint8Array }] (prises dont l'audio existe).
   // Retourne la liste des fichiers du ZIP : audios, et un prises.csv par locuteur (prises actives).
   // Les prises rejetées vont dans _rejetes/<code>/ (la clé unique évite toute collision).
+  // Les accords vocaux sont IGNORÉS ici : voir fichiersAccords (dossier à part).
   function fichiersDePrises(items) {
     var fichiers = [], parCode = {};
     items.forEach(function (it) {
       var p = it.prise, nom = nomFichierPrise(p);
+      if (estAccord(p)) return;
       if (p.statut === 'active') {
         fichiers.push({ nom: 'enregistrements/' + p.code + '/' + nom, donnees: it.donnees });
         (parCode[p.code] = parCode[p.code] || []).push({ p: p, nom: nom });
@@ -234,6 +241,37 @@
     return fichiers;
   }
 
+  // Dossier PRIVÉ des accords : enregistrements/_accords/<code>.wav (l'accord actif le plus récent),
+  // <code>_ancien_<cle>.wav (accords remplacés), accords.csv (code, fichier, date, version) et un avertissement.
+  // locs (facultatif) : fiches locuteurs, pour la date et la version du texte. Rien de tout cela ne va dans
+  // locuteurs.csv ni prises.csv.
+  function fichiersAccords(items, locs) {
+    var fichiers = [], lignes = [ligneCsv(['code_locuteur', 'fichier', 'date_accord', 'version_texte'])];
+    var parCode = {}, fiche = {};
+    (locs || []).forEach(function (l) { fiche[l.code] = l; });
+    items.forEach(function (it) { if (estAccord(it.prise)) (parCode[it.prise.code] = parCode[it.prise.code] || []).push(it); });
+    Object.keys(parCode).sort().forEach(function (code) {
+      var l = parCode[code].sort(function (a, b) { return b.prise.cle - a.prise.cle; });
+      var principal = null;
+      l.forEach(function (it) { if (!principal && it.prise.statut === 'active') principal = it; });
+      l.forEach(function (it) {
+        var nom = it === principal ? code + '.wav' : code + '_ancien_' + it.prise.cle + '.wav';
+        fichiers.push({ nom: 'enregistrements/_accords/' + nom, donnees: it.donnees });
+        if (it === principal) {
+          var f = fiche[code] || {};
+          lignes.push(ligneCsv([code, nom, f.accord_date || it.prise.date || '', f.accord_version || '']));
+        }
+      });
+    });
+    if (!fichiers.length) return [];
+    fichiers.push({ nom: 'enregistrements/_accords/accords.csv', donnees: encoderUtf8(lignes.join('\n') + '\n') });
+    fichiers.push({ nom: 'enregistrements/_accords/NE_PAS_PUBLIER.txt', donnees: encoderUtf8(
+      "DONNEES PRIVEES - NE PAS PUBLIER.\n" +
+      "Ces enregistrements d'accord contiennent le surnom des personnes (dit a voix haute).\n" +
+      "Gardez ce dossier chez le responsable du projet ; ne le mettez pas dans la publication des donnees.\n") });
+    return fichiers;
+  }
+
   // Contenu de enregistrements/locuteurs.csv pour l'export : colonnes FIXES, donc jamais de surnom
   // (le surnom est une donnée privée, elle ne va que dans la feuille Google du responsable).
   function csvLocuteurs(locs) {
@@ -246,7 +284,8 @@
     SEUILS: SEUILS, encoderWav: encoderWav, versMono: versMono, reechantillonner: reechantillonner,
     analyser: analyser, parserCsv: parserCsv, ligneCsv: ligneCsv, crc32: crc32,
     encoderUtf8: encoderUtf8, creerZip: creerZip,
-    csvLocuteurs: csvLocuteurs, varianteDe: varianteDe, nomFichierPrise: nomFichierPrise, fichiersDePrises: fichiersDePrises
+    csvLocuteurs: csvLocuteurs, fichiersAccords: fichiersAccords, estAccord: estAccord,
+    ID_ACCORD: ID_ACCORD, PISTE_ACCORD: PISTE_ACCORD, VERSION_ACCORD: VERSION_ACCORD, varianteDe: varianteDe, nomFichierPrise: nomFichierPrise, fichiersDePrises: fichiersDePrises
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.Outils = api;

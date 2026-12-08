@@ -31,7 +31,7 @@
   }
   function requetePrise(cfg, p, appareil, wavBase64, version) {
     return { cle_projet: cfg.cle_projet, type: 'prise', uid: uidPrise(p, appareil), code: p.code, appareil: appareil,
-             id_phrase: p.id_phrase, variante: O.varianteDe(p), piste: p.piste === 'fr' ? 'fr' : 'waci',
+             id_phrase: p.id_phrase, variante: O.varianteDe(p), piste: p.piste === 'fr' ? 'fr' : (p.piste === 'accord' ? 'accord' : 'waci'),
              statut: p.statut, motif: p.motif || '', duree_s: typeof p.duree === 'number' ? Math.round(p.duree * 100) / 100 : '',
              date: p.date || '', version_app: version, wav_base64: wavBase64 };
   }

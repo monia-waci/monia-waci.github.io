@@ -44,15 +44,8 @@
       <label>Région (village, ville ou département)
         <input id="champRegion" required maxlength="60">
       </label>
-      <div class="consentement">
-        <strong>Consentement</strong>
-        <p>Je suis majeur(e). J'accepte que ma voix soit enregistrée pour aider à construire un traducteur
-        Waci - français. Mon nom n'est pas écrit : seul un code, mon sexe, ma tranche d'âge et ma région
-        sont gardés. J'accepte que ces enregistrements soient publiés en accès libre, pour que chacun puisse
-        les télécharger et s'en servir pour la recherche. Je peux m'arrêter quand je veux.</p>
-        <label class="case"><input type="checkbox" id="champConsent" required> J'ai lu et j'accepte.</label>
-      </div>
-      <button class="gros vert" type="submit">Commencer</button>
+      <p class="note">Étape suivante : on vous expliquera à quoi servent vos enregistrements et vous donnerez votre accord, ici, dans l'application.</p>
+      <button class="gros vert" type="submit">Suivant</button>
     </form>
     <p class="note">Pensez à exporter régulièrement : sur iPhone, Safari peut effacer les données d'un site peu utilisé.</p>
   </section>
@@ -67,6 +60,46 @@
       <p class="note">Le surnom reste privé : il n'est jamais publié avec les enregistrements.</p>
       <button class="gros vert" type="submit">Continuer</button>
     </form>
+  </section>
+
+  <!-- Écran 1c : accord (lecture + case + enregistrement vocal), version du texte accord_v1 -->
+  <section id="ecranAccord" hidden>
+    <h1>Votre accord</h1>
+    <div class="accordTexte">
+      <p><strong>Avant de commencer, lisez ceci (ou touchez « Écouter ce texte »).</strong></p>
+      <p>J'accepte d'enregistrer ma voix en Waci pour le projet MONIA. J'ai compris que :</p>
+      <ul>
+        <li>ces enregistrements servent à construire un traducteur gratuit entre le Waci et le français ;</li>
+        <li>ils seront publiés librement sur Internet, pour que tout le monde puisse s'en servir gratuitement
+          (sans usage commercial), sans mon nom ;</li>
+        <li>je peux arrêter quand je veux ;</li>
+        <li>je peux demander que mes enregistrements ne soient plus utilisés à l'avenir.</li>
+      </ul>
+      <p>Votre vrai nom n'apparaîtra jamais. Seuls un code, votre sexe, votre tranche d'âge et votre région seront
+        indiqués. Votre surnom reste privé chez le responsable du projet : il n'est pas publié.</p>
+      <p class="note">Ce que vous avez déjà publié en accès libre peut avoir été copié par d'autres :
+        une demande de retrait vaut pour l'avenir.</p>
+    </div>
+    <button id="btnEcouterAccord" type="button" class="gros">🔊 Écouter ce texte</button>
+    <label class="case grand"><input type="checkbox" id="caseAccord"> J'ai compris et j'accepte</label>
+
+    <div id="zoneVoixAccord">
+      <h2>Dites votre accord à voix haute</h2>
+      <p class="note">En Waci ou en français. Touchez Enregistrer, dites la phrase ci-dessous, puis touchez Arrêter.</p>
+      <p id="phraseAccord" class="phrase petite"></p>
+      <p id="dureeAccord" class="duree"></p>
+      <div id="avertAccord" class="avert" hidden></div>
+      <p id="messageAccord" class="message" aria-live="polite"></p>
+      <div class="grille">
+        <button id="btnEnregAccord" class="gros rouge" type="button">● Enregistrer</button>
+        <button id="btnArretAccord" class="gros" type="button" disabled>■ Arrêter</button>
+        <button id="btnEcouteAccord" class="gros" type="button" disabled>▶ Réécouter</button>
+        <button id="btnRecomAccord" class="gros orange" type="button" disabled>↺ Recommencer</button>
+      </div>
+      <button id="btnValiderAccord" class="gros vert" type="button" disabled>✓ Valider mon accord</button>
+      <p class="note">Sans la case cochée ET cet enregistrement, il n'est pas possible d'enregistrer les phrases.</p>
+    </div>
+    <button id="btnAccordRetour" class="gros" type="button">Changer de locuteur</button>
   </section>
 
   <!-- Écran 2 : enregistrement -->
@@ -123,7 +156,7 @@
     <label class="case"><input type="checkbox" id="optFrancais">
       Enregistrer aussi la phrase française lue à voix haute (option de recherche, fichiers <code>_fr.wav</code>)</label>
     <h2>Exporter</h2>
-    <p>Solution de secours : crée un fichier ZIP avec tous les enregistrements de cet appareil. Le surnom n'y figure pas.</p>
+    <p>Solution de secours : crée un fichier ZIP avec tous les enregistrements de cet appareil. Le surnom n'y figure pas. Les enregistrements d'accord sont rangés à part, dans <code>enregistrements/_accords/</code> : dossier PRIVÉ, à ne pas publier.</p>
     <p id="infoExport" class="note"></p>
     <button id="btnPreparer" class="gros vert" type="button">Préparer l'export</button>
     <div id="zoneExport" hidden>

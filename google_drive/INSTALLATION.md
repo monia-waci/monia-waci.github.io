@@ -7,6 +7,8 @@ Ce que vous allez obtenir dans votre Drive (créé automatiquement au premier en
 - un dossier `MONIA_enregistrements`, avec un sous-dossier par personne (exemple `LK7P2_559a`) ;
 - une feuille `MONIA_suivi` avec deux onglets : `locuteurs` (qui est qui, avec le SURNOM) et `prises` (liste de tous les enregistrements).
 
+**Version 1.5 - donnée privée : l'accord vocal.** Chaque personne enregistre dans l'application un court accord où elle dit son SURNOM. Ce fichier arrive dans son sous-dossier (nom `ACCORD_v1_...wav`, ligne `ACCORD` / piste `accord` dans l'onglet `prises`). **Ne publiez pas le dossier d'accords** ni ces fichiers, et ne partagez pas le Drive. Aucun changement de `Code.gs` : pas besoin de redéployer le script.
+
 Le surnom reste dans cette feuille privée. Il n'est jamais écrit dans les noms de fichiers ni dans les exports destinés à la publication. Ne partagez pas la feuille `MONIA_suivi`.
 
 ## Étape 1. Créer le projet
