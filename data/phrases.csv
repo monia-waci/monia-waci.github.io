@@ -303,3 +303,503 @@ id,theme,francais
 00302,emotions,Il est jaloux de son frère.
 00303,emotions,Nous avons beaucoup ri hier.
 00304,emotions,Que Dieu te garde.
+00305,salutations,Bonjour madame comment s'est passée la nuit ?
+00306,directions_lieux,Où est le marché s'il vous plaît ?
+00307,famille,Mon petit frère a huit ans.
+00308,argent_prix,Combien d'argent as-tu ?
+00309,sante,Où as-tu mal ?
+00310,telephone,Où est mon téléphone ?
+00311,marche,Combien coûte un kilo de poisson ?
+00312,corps,Lève ta main droite.
+00313,nourriture,Je n'ai pas encore mangé.
+00314,vetements,Je mets ma chemise blanche.
+00315,agriculture,Mon père sème le mil.
+00316,animaux,Le chien aboie la nuit.
+00317,meteo,Il fait très chaud ce midi.
+00318,village_ceremonies,Le chef du village nous attend.
+00319,travail,Où travailles-tu maintenant ?
+00320,eau_energie,Je vais chercher de l'eau à la pompe.
+00321,transport,Quel bus va au marché ?
+00322,voyage,Je pars en voyage demain.
+00323,ecole,Mon fils est le premier de sa classe.
+00324,sentiments_relations,Tu es mon meilleur ami.
+00325,maison,Ma maison a trois chambres.
+00326,conversation,Ah vraiment ?
+00327,nombres,J'ai besoin de douze bananes.
+00328,urgence,Au feu !
+00329,temps,Il est huit heures du matin.
+00330,questions,Pourquoi n'es-tu pas venu hier ?
+00331,aide,Peux-tu m'aider à porter l'eau ?
+00332,emotions,Je suis très fier de toi.
+00333,salutations,Bonsoir papa tu as bien travaillé ?
+00334,directions_lieux,Le marché est près de l'école.
+00335,famille,Ma sœur est mariée depuis deux ans.
+00336,argent_prix,Je n'ai pas assez d'argent.
+00337,sante,Mon dos me fait très mal.
+00338,telephone,Appelle-moi ce soir.
+00339,marche,Je voudrais deux mètres de tissu.
+00340,corps,J'ai mal au pied gauche.
+00341,nourriture,Veux-tu un peu de riz ?
+00342,vetements,Elle porte un beau pagne.
+00343,agriculture,Les paysans attendent la pluie.
+00344,animaux,Le chat dort sur la natte.
+00345,meteo,Le vent a cassé un arbre.
+00346,village_ceremonies,Il y a une fête au village demain.
+00347,travail,Mon voisin est menuisier.
+00348,eau_energie,L'eau du puits est claire.
+00349,transport,Le taxi coûte cinq cents francs.
+00350,voyage,Prépare ton sac pour la route.
+00351,ecole,Les élèves lisent leur leçon.
+00352,sentiments_relations,Je pense beaucoup à toi.
+00353,maison,Où as-tu mis mes chaussures ?
+00354,conversation,Je ne savais pas ça.
+00355,nombres,Il y a quarante personnes au village.
+00356,urgence,Appelez vite les secours.
+00357,temps,Il est six heures du soir.
+00358,questions,Qui t'a donné ce cadeau ?
+00359,aide,Aidez-moi je ne trouve pas mon enfant.
+00360,emotions,Elle était heureuse de nous voir.
+00361,salutations,Je te souhaite une bonne journée.
+00362,directions_lieux,Va tout droit puis tourne à gauche.
+00363,famille,Tes parents sont-ils au village ?
+00364,argent_prix,Ça coûte cinq mille francs.
+00365,sante,Le bébé a de la fièvre depuis hier.
+00366,telephone,Mon téléphone n'a plus de batterie.
+00367,marche,Tu vends tes oranges à quel prix ?
+00368,corps,Il a de grands yeux.
+00369,nourriture,La sauce est trop salée.
+00370,vetements,Où sont mes chaussures ?
+00371,agriculture,Nous avons planté du manioc hier.
+00372,animaux,Mon voisin a un cheval.
+00373,meteo,La pluie a commencé cette nuit.
+00374,village_ceremonies,Les femmes préparent le repas de la fête.
+00375,travail,Elle travaille au marché tous les matins.
+00376,eau_energie,Il n'y a plus d'eau ici.
+00377,transport,Je pars à la gare demain.
+00378,voyage,Nous allons voir ma tante en ville.
+00379,ecole,Le maître écrit au tableau.
+00380,sentiments_relations,Elle me manque.
+00381,maison,Allume la lampe s'il te plaît.
+00382,conversation,Tu as raison.
+00383,nombres,Elle a acheté trois mètres de tissu.
+00384,urgence,Il y a un accident sur la route.
+00385,temps,Je me lève à cinq heures.
+00386,questions,Où as-tu acheté ces chaussures ?
+00387,aide,Pardon pouvez-vous m'expliquer le chemin ?
+00388,emotions,Nous avons eu peur hier soir.
+00389,salutations,Nous nous sommes vus hier au marché.
+00390,directions_lieux,La maison du chef est là-bas.
+00391,famille,Mon père a quatre frères.
+00392,argent_prix,Le riz coûte six cents francs le kilo.
+00393,sante,Je dois acheter des médicaments.
+00394,telephone,Je n'ai pas de réseau ici.
+00395,marche,Ce n'est pas assez pour moi.
+00396,corps,Ouvre la bouche.
+00397,nourriture,Elle fait frire du poisson.
+00398,vetements,Ce pantalon est trop petit.
+00399,agriculture,Il faut désherber le champ.
+00400,animaux,Les canards vont à la rivière.
+00401,meteo,Il ne pleuvra pas demain.
+00402,village_ceremonies,Nous dansons toute la nuit.
+00403,travail,Nous avons fini le travail.
+00404,eau_energie,Fais bouillir l'eau avant de la boire.
+00405,transport,Descends ici s'il te plaît.
+00406,voyage,Le voyage est long.
+00407,ecole,Où est ton cahier ?
+00408,sentiments_relations,Nous nous aimons bien.
+00409,maison,La cuisine est derrière la maison.
+00410,conversation,Je suis d'accord avec toi.
+00411,nombres,Mon grand-père a quatre-vingts ans.
+00412,urgence,Mon enfant est tombé.
+00413,temps,Nous partons après-demain.
+00414,questions,Combien de temps vas-tu rester ?
+00415,aide,Je ne comprends pas peux-tu m'aider ?
+00416,emotions,Je ne suis pas en colère.
+00417,salutations,Comment s'est passé ton voyage ?
+00418,directions_lieux,L'hôpital est loin d'ici.
+00419,famille,Notre voisine attend un bébé.
+00420,argent_prix,Il m'a prêté dix mille francs.
+00421,sante,Elle est allée à l'hôpital ce matin.
+00422,telephone,Je t'ai appelé trois fois.
+00423,marche,Rends-moi ma monnaie s'il te plaît.
+00424,corps,Elle a mal à l'épaule.
+00425,nourriture,Nous avons mangé des haricots hier.
+00426,vetements,Tu as une belle robe.
+00427,agriculture,Les ignames seront mûres bientôt.
+00428,animaux,Un serpent est passé ici.
+00429,meteo,Les nuages arrivent.
+00430,village_ceremonies,Le tambour résonne dans le village.
+00431,travail,Le chauffeur attend devant la maison.
+00432,eau_energie,Le seau est plein.
+00433,transport,La moto est tombée en panne.
+00434,voyage,Je n'ai pas encore pris mon billet.
+00435,ecole,Je n'ai pas fini mes devoirs.
+00436,sentiments_relations,Il est très gentil avec moi.
+00437,maison,Nous avons réparé le toit.
+00438,conversation,Non je ne suis pas d'accord.
+00439,nombres,Le puits est à deux cents mètres.
+00440,urgence,Il ne respire plus bien.
+00441,temps,Il est venu samedi dernier.
+00442,questions,Qui est à la porte ?
+00443,aide,Prends mon bras je vais t'aider.
+00444,emotions,Il est triste parce que son ami part.
+00445,salutations,Salue bien ta mère de ma part.
+00446,directions_lieux,Le puits est derrière l'école.
+00447,famille,Ma mère nous a appelés hier soir.
+00448,argent_prix,Je dois mille francs à mon ami.
+00449,sante,Le docteur m'a dit de me reposer.
+00450,telephone,Réponds au téléphone s'il te plaît.
+00451,marche,Je reviendrai acheter demain.
+00452,corps,Mon doigt saigne.
+00453,nourriture,Mon père aime la pâte avec du poisson.
+00454,vetements,Je n'ai pas de chapeau.
+00455,agriculture,Le champ de maïs est grand.
+00456,animaux,Le lion est le roi des animaux.
+00457,meteo,Le soleil brille depuis ce matin.
+00458,village_ceremonies,Les invités arrivent ce soir.
+00459,travail,Il ne veut pas travailler aujourd'hui.
+00460,eau_energie,L'électricité est coupée.
+00461,transport,Nous avons attendu le bus longtemps.
+00462,voyage,Le bus arrive à midi.
+00463,ecole,Elle écrit très bien.
+00464,sentiments_relations,Je te fais confiance.
+00465,maison,Range la chambre avant de sortir.
+00466,conversation,Dis-moi ce qui s'est passé.
+00467,nombres,Compte les chèvres avec moi.
+00468,urgence,Cours chercher le docteur.
+00469,temps,Elle arrive jeudi soir.
+00470,questions,Est-ce que le marché est loin ?
+00471,aide,Viens m'aider au champ demain.
+00472,emotions,Tu as l'air content aujourd'hui.
+00473,salutations,Merci d'être venu nous voir.
+00474,directions_lieux,Prends le chemin à droite.
+00475,famille,Ses enfants sont déjà grands.
+00476,argent_prix,Garde ta monnaie.
+00477,sante,Tu as mal à la gorge ?
+00478,telephone,Envoie-moi un message.
+00479,marche,La vendeuse a beaucoup de piment.
+00480,corps,Ferme les yeux et dors.
+00481,nourriture,Verse-moi de l'eau fraîche.
+00482,vetements,Mets ton pull il fait froid.
+00483,agriculture,Mon frère garde les chèvres.
+00484,animaux,Les moustiques piquent le soir.
+00485,meteo,Il fait doux ce soir.
+00486,village_ceremonies,Ma sœur se marie samedi.
+00487,travail,Je répare les motos.
+00488,eau_energie,Je n'ai pas de lumière ce soir.
+00489,transport,Le conducteur ne s'arrête pas.
+00490,voyage,As-tu pris ta carte ?
+00491,ecole,L'école est fermée demain.
+00492,sentiments_relations,Ne sois pas jaloux de ton ami.
+00493,maison,La porte est cassée.
+00494,conversation,Raconte-moi ta journée.
+00495,nombres,Nous avons deux vaches et cinq poules.
+00496,urgence,Un voleur est entré chez nous.
+00497,temps,Cette année il a beaucoup plu.
+00498,questions,Quand part le bus ?
+00499,aide,Appelle mon frère s'il te plaît.
+00500,emotions,Quelle belle surprise !
+00501,salutations,Entrez je vous en prie.
+00502,directions_lieux,Le village est de l'autre côté de la rivière.
+00503,famille,Mon cousin habite en ville.
+00504,argent_prix,Voici deux cents francs.
+00505,sante,Je n'ai pas pris mon médicament.
+00506,telephone,Mon frère m'a téléphoné hier.
+00507,marche,Ces tomates ne sont pas fraîches.
+00508,corps,Il a les cheveux courts.
+00509,nourriture,Je n'aime pas le piment fort.
+00510,vetements,Le tailleur coud une chemise.
+00511,agriculture,Les poules ont pondu des œufs.
+00512,animaux,Ne touche pas cet animal.
+00513,meteo,La rivière a débordé.
+00514,village_ceremonies,Les anciens racontent des histoires.
+00515,travail,Mon oncle est maçon.
+00516,eau_energie,Nous cuisons avec du bois.
+00517,transport,Combien de temps dure la route ?
+00518,voyage,Nous avons dormi chez mon cousin.
+00519,ecole,Lève la main pour parler.
+00520,sentiments_relations,Elle a dit du mal de moi.
+00521,maison,Il y a un grand arbre dans la cour.
+00522,conversation,Parle plus lentement s'il te plaît.
+00523,nombres,Cela fait cent cinquante francs.
+00524,urgence,La maison brûle.
+00525,temps,Ce mois-ci je ne travaille pas.
+00526,questions,Comment s'appelle ton frère ?
+00527,aide,Je t'ai apporté de l'eau.
+00528,emotions,Il ne faut pas avoir honte.
+00529,salutations,Je ne t'ai pas vu depuis longtemps.
+00530,directions_lieux,Je suis devant la porte.
+00531,famille,Elle a perdu son grand-père l'année dernière.
+00532,argent_prix,Le loyer est cher ce mois-ci.
+00533,sante,Mon bras est cassé.
+00534,telephone,Prête-moi ton téléphone un moment.
+00535,marche,Nous avons vendu tout le maïs.
+00536,corps,Ma jambe me fait mal.
+00537,nourriture,Mangeons ensemble ce soir.
+00538,vetements,Lave ces habits aujourd'hui.
+00539,agriculture,La houe est cassée.
+00540,animaux,Les singes mangent les mangues.
+00541,meteo,Il y a beaucoup de vent aujourd'hui.
+00542,village_ceremonies,Tout le village est venu.
+00543,travail,Le patron paie à la fin du mois.
+00544,eau_energie,Le bois est mouillé.
+00545,transport,J'ai perdu mon billet.
+00546,voyage,Je suis rentré hier soir.
+00547,ecole,Les enfants chantent en classe.
+00548,sentiments_relations,Pardonne-moi je t'en prie.
+00549,maison,Mets la natte dehors.
+00550,conversation,Je n'ai pas bien compris.
+00551,nombres,Donne-moi la moitié.
+00552,urgence,Elle s'est évanouie.
+00553,temps,Je t'attends depuis une heure.
+00554,questions,As-tu vu mon téléphone ?
+00555,aide,Aide ta mère à la cuisine.
+00556,emotions,Nous sommes tous très fatigués.
+00557,salutations,Bonne arrivée à vous.
+00558,directions_lieux,La boutique est à côté de la gare.
+00559,famille,Mon fils aîné travaille avec moi.
+00560,argent_prix,Je vais mettre de l'argent de côté.
+00561,sante,Mes yeux me piquent.
+00562,telephone,Je vais recharger mon téléphone.
+00563,marche,Elle porte un grand panier sur la tête.
+00564,corps,Elle a de belles dents.
+00565,nourriture,Le pain est encore chaud.
+00566,vetements,Ma fille veut une robe rouge.
+00567,agriculture,Je n'ai pas arrosé les légumes.
+00568,animaux,La chèvre a eu deux petits.
+00569,meteo,La poussière entre dans la maison.
+00570,village_ceremonies,Elle porte son plus beau pagne.
+00571,travail,Elle coud une robe pour sa fille.
+00572,eau_energie,Allume la lampe il fait nuit.
+00573,transport,Il n'y a pas de taxi ce soir.
+00574,voyage,Quand reviens-tu du voyage ?
+00575,ecole,Nous apprenons à compter.
+00576,sentiments_relations,Nous sommes fâchés depuis hier.
+00577,maison,Les enfants dorment déjà.
+00578,conversation,C'est une bonne idée.
+00579,nombres,Il y a seize enfants dans la classe.
+00580,urgence,Il saigne beaucoup.
+00581,temps,Reviens dans deux jours.
+00582,questions,Que veux-tu manger ce soir ?
+00583,aide,Il a besoin de ton aide.
+00584,emotions,Il rit toujours très fort.
+00585,salutations,Passe une bonne soirée.
+00586,directions_lieux,Marche jusqu'au grand arbre.
+00587,famille,Nous mangeons tous ensemble le dimanche.
+00588,argent_prix,Peux-tu me rendre mon argent demain ?
+00589,sante,Il a mal au cœur depuis ce matin.
+00590,telephone,Le téléphone sonne.
+00591,marche,Je cherche un sac pas cher.
+00592,corps,Touche ton nez avec ta main.
+00593,nourriture,Elle prépare le repas pour les invités.
+00594,vetements,Ces sandales sont trop grandes.
+00595,agriculture,Les vaches vont à la rivière.
+00596,animaux,J'ai vu un gros poisson.
+00597,meteo,Cette semaine il fera chaud.
+00598,village_ceremonies,Les enfants chantent et dansent.
+00599,travail,Je commence demain très tôt.
+00600,eau_energie,La pompe est en panne.
+00601,transport,Roule moins vite je t'en prie.
+00602,voyage,Il part pour le Nord.
+00603,ecole,Il a oublié son livre à la maison.
+00604,sentiments_relations,Je suis fier de ma famille.
+00605,maison,Nettoie la table.
+00606,conversation,Peut-être demain.
+00607,nombres,Le dixième arrive en retard.
+00608,urgence,Appelez la police.
+00609,temps,Hier soir il a plu.
+00610,questions,Veux-tu venir avec nous ?
+00611,aide,Ne me laisse pas seul.
+00612,emotions,Je me sens seul ici.
+00613,salutations,Repose-toi bien cette nuit.
+00614,directions_lieux,C'est tout près d'ici.
+00615,famille,Où sont tes frères ce matin ?
+00616,argent_prix,Cette chemise coûte trois mille francs.
+00617,sante,Le centre de santé est fermé.
+00618,telephone,Allô qui est à l'appareil ?
+00619,marche,Les clients arrivent tôt le matin.
+00620,corps,Le bébé a de petites mains.
+00621,nourriture,Cette banane est très douce.
+00622,vetements,Il a déchiré son pantalon.
+00623,agriculture,Cette année nous récolterons beaucoup de haricots.
+00624,animaux,Les poules dorment dans l'arbre.
+00625,meteo,Quand la pluie s'arrête nous partons.
+00626,village_ceremonies,Le tam-tam commence à la tombée de la nuit.
+00627,travail,Ils construisent une école au village.
+00628,eau_energie,Remplis les jarres d'eau.
+00629,transport,Je vais au village à pied.
+00630,voyage,Elle voyage avec ses enfants.
+00631,ecole,Ma fille veut devenir maîtresse.
+00632,sentiments_relations,Il aide toujours ses voisins.
+00633,maison,Le puits est devant la maison.
+00634,conversation,Je vais y penser.
+00635,nombres,Vingt plus vingt font quarante.
+00636,urgence,Il faut aller à l'hôpital tout de suite.
+00637,temps,Le marché a lieu chaque lundi.
+00638,questions,À quelle heure commence le travail ?
+00639,aide,Je peux porter ton sac.
+00640,emotions,Elle est fâchée contre moi.
+00641,salutations,Je vous remercie pour votre accueil.
+00642,directions_lieux,Nous sommes au bord de la route.
+00643,famille,Le bébé ne veut pas dormir.
+00644,argent_prix,Je n'ai pas payé le taxi.
+00645,sante,Elle ne mange plus depuis trois jours.
+00646,telephone,Je ne t'entends pas bien.
+00647,marche,Il y a beaucoup de monde au marché.
+00648,corps,J'ai froid aux pieds.
+00649,nourriture,Les enfants veulent des mangues.
+00650,vetements,Je cherche un tissu bleu.
+00651,agriculture,La terre est très sèche.
+00652,animaux,Le chien a mordu l'enfant.
+00653,meteo,Les routes sont mouillées.
+00654,village_ceremonies,Nous avons préparé beaucoup de pâte.
+00655,travail,Tu peux m'aider à porter le bois ?
+00656,eau_energie,Le charbon coûte cher.
+00657,transport,La voiture de mon oncle est neuve.
+00658,voyage,Garde bien ton sac dans le bus.
+00659,ecole,Prête-moi ton crayon.
+00660,sentiments_relations,Elle parle mal aux gens.
+00661,maison,Ma voisine m'a prêté une marmite.
+00662,conversation,Pas de problème.
+00663,nombres,Prends deux oignons et trois tomates.
+00664,urgence,J'ai besoin d'un médicament maintenant.
+00665,temps,Il est presque midi.
+00666,questions,Où as-tu dormi cette nuit ?
+00667,aide,Qui peut m'aider ?
+00668,emotions,Ça me fait plaisir.
+00669,salutations,Pardon je ne t'ai pas entendu.
+00670,directions_lieux,Où se trouve la pharmacie ?
+00671,famille,Ma belle-mère vient nous voir demain.
+00672,argent_prix,Elle a gagné beaucoup d'argent.
+00673,sante,Dors beaucoup pour guérir vite.
+00674,telephone,Rappelle-moi plus tard.
+00675,marche,Je ne veux pas acheter ça.
+00676,corps,Il porte le sac sur son dos.
+00677,nourriture,Je bois du jus d'orange.
+00678,vetements,Ils portent tous le même pagne.
+00679,agriculture,Il a vendu son mouton hier.
+00680,animaux,Il y a des fourmis dans la cuisine.
+00681,meteo,Le ciel est clair ce soir.
+00682,village_ceremonies,La cérémonie dure trois jours.
+00683,travail,Le travail du champ est dur.
+00684,eau_energie,Les femmes lavent le linge à la rivière.
+00685,transport,Où peut-on prendre un taxi ?
+00686,voyage,J'ai oublié mon sac à la gare.
+00687,ecole,L'examen commence lundi.
+00688,sentiments_relations,Je respecte mes parents.
+00689,maison,Éteins la lumière avant de dormir.
+00690,conversation,Cela m'est égal.
+00691,nombres,Dix moins quatre font six.
+00692,urgence,Un serpent a mordu mon frère.
+00693,temps,Je reste jusqu'à vendredi.
+00694,questions,Qu'est-ce qui s'est passé ?
+00695,aide,Merci de m'avoir attendu.
+00696,emotions,Elle a pleuré toute la nuit.
+00697,salutations,Bonne chance pour demain.
+00698,directions_lieux,Reviens par le même chemin.
+00699,famille,Ma fille a perdu sa poupée.
+00700,argent_prix,Le prix du maïs a baissé.
+00701,sante,Je tousse toute la nuit.
+00702,telephone,Elle parle au téléphone avec sa mère.
+00703,marche,Mets les oignons dans le sac.
+00704,corps,Mon genou est enflé.
+00705,nourriture,Goûte cette sauce s'il te plaît.
+00706,vetements,Plie les habits et range-les.
+00707,agriculture,Les enfants aident au champ le samedi.
+00708,animaux,Le mouton mange de l'herbe.
+00709,meteo,Il fait plus frais maintenant.
+00710,village_ceremonies,Les voisins nous aident pour la fête.
+00711,travail,Il a perdu son travail.
+00712,eau_energie,Ferme le robinet.
+00713,transport,Le bus est plein aujourd'hui.
+00714,voyage,Nous avons traversé la frontière.
+00715,ecole,Écoute bien ce que dit le maître.
+00716,sentiments_relations,Nous nous sommes réconciliés.
+00717,maison,Le bébé a mis la clé dans sa bouche.
+00718,conversation,Qu'est-ce que tu en penses ?
+00719,nombres,Il a payé deux mille francs.
+00720,urgence,Sortez de la maison vite.
+00721,temps,L'année prochaine nous irons en ville.
+00722,questions,Peux-tu parler plus doucement ?
+00723,aide,Reste avec moi un moment.
+00724,emotions,Je suis inquiet pour mon père.
+00725,salutations,Reviens vite nous voir.
+00726,directions_lieux,Mon champ est derrière la colline.
+00727,famille,Tu as des nouvelles de ton oncle ?
+00728,argent_prix,Tout est trop cher ces jours-ci.
+00729,sante,Nous avons besoin d'un médicament pour les enfants.
+00730,telephone,J'ai besoin de crédit pour appeler.
+00731,marche,Le marché ferme à la tombée de la nuit.
+00732,corps,Lave bien ton visage.
+00733,nourriture,Cette sauce est très bonne.
+00734,vetements,Mon boubou est sale.
+00735,agriculture,Je pars au champ avec ma houe.
+00736,animaux,Les papillons sont jolis.
+00737,meteo,La saison sèche est longue.
+00738,village_ceremonies,Il faut saluer les anciens.
+00739,travail,Ma mère fait du savon.
+00740,eau_energie,Le courant est revenu.
+00741,transport,Le bateau traverse la rivière.
+00742,voyage,Bon voyage à toi.
+00743,ecole,Je suis allé à l'école hier.
+00744,sentiments_relations,Ils s'entendent très bien.
+00745,conversation,Écoute-moi un instant.
+00746,urgence,Éloigne-toi du feu.
+00747,directions_lieux,Attends-moi devant la mairie.
+00748,argent_prix,Paie-moi à la fin de la semaine.
+00749,telephone,Il a cassé son téléphone.
+00750,corps,Elle a les oreilles percées.
+00751,vetements,Elle a acheté un foulard.
+00752,animaux,Mon chat n'a pas mangé.
+00753,village_ceremonies,Je vais voir mon neveu ce soir.
+00754,eau_energie,Il faut payer la facture d'eau.
+00755,voyage,Prends de l'eau pour la route.
+00756,sentiments_relations,Il ment souvent.
+00757,conversation,C'est vrai ce que tu dis ?
+00758,urgence,L'enfant s'est perdu dans le marché.
+00759,directions_lieux,Le carrefour est en face de la poste.
+00760,argent_prix,Nous avons dépensé tout notre argent.
+00761,telephone,Parle plus fort je n'entends rien.
+00762,corps,Il a la tête dure.
+00763,vetements,Les habits sèchent au soleil.
+00764,animaux,Le cochon est dans la cour.
+00765,village_ceremonies,Le chef a parlé à tout le monde.
+00766,eau_energie,Cette eau n'est pas propre.
+00767,voyage,Le voyage m'a beaucoup fatigué.
+00768,sentiments_relations,Elle est fidèle à ses amis.
+00769,conversation,Ça dépend.
+00770,urgence,Ne bouge pas j'arrive.
+00771,directions_lieux,Notre maison est au milieu du village.
+00772,argent_prix,L'école coûte vingt mille francs.
+00773,telephone,Mon numéro a changé.
+00774,corps,J'ai le cou raide.
+00775,vetements,Essaie cette chemise.
+00776,animaux,Les vaches rentrent le soir.
+00777,village_ceremonies,Nous avons bien dansé hier soir.
+00778,eau_energie,Le feu est presque éteint.
+00779,voyage,Nous sommes arrivés tard.
+00780,sentiments_relations,J'ai confiance en lui.
+00781,conversation,Tu veux dire quoi ?
+00782,urgence,Il y a une inondation au village.
+00783,directions_lieux,Va jusqu'au pont puis tourne.
+00784,argent_prix,Il a perdu son argent.
+00785,telephone,Laisse-moi un message.
+00786,corps,Mon cœur bat vite.
+00787,vetements,Mon frère n'a qu'un seul pantalon.
+00788,animaux,Le crapaud saute dans l'eau.
+00789,village_ceremonies,Le mariage a lieu au village.
+00790,eau_energie,Ma lampe marche avec le soleil.
+00791,voyage,Je vais passer deux semaines au village.
+00792,sentiments_relations,Sois gentil avec ta sœur.
+00793,conversation,Écoute bien ce que je dis.
+00794,urgence,Prenez les enfants et partez.
+00795,directions_lieux,Il habite en haut de la colline.
+00796,argent_prix,Je te donne cinq cents francs.
+00797,telephone,Je t'appelle demain matin.
+00798,corps,Tourne la tête à gauche.
+00799,vetements,Cette couleur te va bien.
+00800,animaux,Les abeilles font du miel.
+00801,village_ceremonies,Chacun apporte un peu de nourriture.
+00802,eau_energie,Je mets du pétrole dans la lampe.
+00803,voyage,Écris-moi quand tu arrives.
+00804,sentiments_relations,Mon ami me donne de bons conseils.
